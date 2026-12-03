@@ -45,8 +45,9 @@ Android app (Expo)  --->  API (Neon Function)  --->  Postgres database (Neon)
 
 ## Content
 
-7 worlds, 75 levels and 465 questions (OS, Computer Architecture, Web Dev, SQL,
-Data Structures, Networking, Maths up to calculus), with notes for every level. They live in the database, so more can be added without a new APK.
+9 worlds and the full question bank (OS, Computer Architecture, Web Dev, SQL,
+Data Structures, Networking, Maths up to calculus, Information Systems SCS T405,
+Entrepreneurship), with notes for every level. They live in the database, so more can be added without a new APK.
 
 ## Run it on your computer
 
