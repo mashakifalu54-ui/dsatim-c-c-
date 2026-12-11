@@ -346,7 +346,7 @@ async function listWorlds(player) {
 async function listLevels(player, worldSlug) {
   const levelRows = await runQuery(
     `SELECT levels.level_id, levels.title, levels.level_order, levels.is_boss,
-            levels.time_limit_seconds, levels.notes,
+            levels.time_limit_seconds, levels.notes, worlds.open_levels,
             (SELECT COUNT(*) FROM questions WHERE questions.level_id = levels.level_id)::int AS question_count,
             COALESCE(level_progress.best_score, 0) AS best_score,
             COALESCE(level_progress.stars, 0) AS stars
@@ -360,7 +360,8 @@ async function listLevels(player, worldSlug) {
   );
   if (levelRows.length === 0) throw new ApiError(404, 'World not found');
 
-  // A level unlocks once the level before it has at least one star.
+  // A level unlocks once the level before it has at least one star,
+  // unless the world has open_levels set (every level playable from the start).
   let previousLevelPassed = true;
   const levels = levelRows.map((levelRow) => {
     const levelJson = {
@@ -373,7 +374,7 @@ async function listLevels(player, worldSlug) {
       questionCount: levelRow.question_count,
       bestScore: levelRow.best_score,
       stars: levelRow.stars,
-      isUnlocked: previousLevelPassed,
+      isUnlocked: levelRow.open_levels === true || previousLevelPassed,
     };
     previousLevelPassed = levelRow.stars >= 1;
     return levelJson;

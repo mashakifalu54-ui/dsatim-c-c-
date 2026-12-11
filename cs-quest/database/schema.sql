@@ -7,7 +7,8 @@ CREATE TABLE worlds (
   title TEXT NOT NULL,
   description TEXT,
   unlock_order INT NOT NULL,
-  is_november_priority BOOLEAN DEFAULT FALSE
+  is_november_priority BOOLEAN DEFAULT FALSE,
+  open_levels BOOLEAN NOT NULL DEFAULT FALSE  -- TRUE = every level playable without unlocking
 );
 
 CREATE TABLE levels (

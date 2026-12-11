@@ -35,7 +35,7 @@ Android app (Expo)  --->  API (Neon Function)  --->  Postgres database (Neon)
 - Three question types: multiple choice, fill in the blank, and find the bug.
 - 10 XP for a first correct answer, 2 XP for repeating one you already got right.
 - Stars per level: 50% = 1 star, 70% = 2 stars, 90% = 3 stars.
-- One star unlocks the next level.
+- One star unlocks the next level. Worlds with `open_levels` set (Entrepreneurship, Financial Literacy) have every level open from the start.
 - Playing on consecutive days builds a streak (days are counted in Nairobi time).
 - Ranks come from levels cleared: Rookie 0, Apprentice 3, Coder 8, Debugger 15,
   Developer 25, Engineer 38, Architect 52, Grandmaster 68.
@@ -45,9 +45,9 @@ Android app (Expo)  --->  API (Neon Function)  --->  Postgres database (Neon)
 
 ## Content
 
-10 worlds and the full question bank (OS, Computer Architecture, Web Dev, SQL,
+11 worlds and the full question bank (OS, Computer Architecture, Web Dev, SQL,
 Data Structures, Networking, Maths up to calculus, Information Systems SCS T405,
-Entrepreneurship, Artificial Intelligence), with notes for every level. They live in the database, so more can be added without a new APK.
+Entrepreneurship, Artificial Intelligence, Financial Literacy), with notes for every level. They live in the database, so more can be added without a new APK.
 
 ## Run it on your computer
 
